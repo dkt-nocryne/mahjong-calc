@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>麻雀 点数・順位計算</title>
+<meta name="claude:search" content="麻雀の点数計算と順位計算ができるシンプルなアプリ。牌の絵をタップして手牌（鳴き・カン含む）を作ると、役・符・翻を自動判定して和了点をすぐ表示する。4人の持ち点を入れるとウマ・オカ込みの順位と最終スコアが出る。雀卓の緑を基調にしたスマホ向けの符計算・精算電卓。">
+<meta name="theme-color" content="#0e5c43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="麻雀計算">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>麻雀計算</h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-score" data-tab="score">点数</button>
+    <button role="tab" id="tab-rank" data-tab="rank">順位</button>
+  </nav>
+</header>
+
+<main>
+  <section id="score" class="panel" role="tabpanel" aria-labelledby="tab-score">
+    <div class="stick">
+    <div class="result" aria-live="polite">
+      <div class="r-label" id="sLabel"></div>
+      <div class="r-main" id="sMain"></div>
+      <div class="r-sub" id="sSub"></div>
+      <div class="r-yaku" id="sYaku"></div>
+    </div>
+    <div class="wrap">
+      <div class="handbox">
+        <div class="hand" id="hand"></div>
+        <div class="handbar">
+          <span id="handInfo"></span>
+          <button class="ghost sm" id="back">1枚消す</button>
+          <button class="ghost sm" id="clearHand">クリア</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="wrap">
+
+      <div class="seg modes" id="modes" role="group" aria-label="追加方法">
+        <button data-v="hand">手牌</button><button data-v="pon">ポン</button><button data-v="chi">チー</button><button data-v="minkan">明槓</button><button data-v="ankan">暗槓</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+      <div class="palette" id="palette"></div>
+
+      <h2>和了の状況</h2>
+      <div class="seg" id="segTsumo" role="group" aria-label="和了方法">
+        <button data-v="0">ロン</button><button data-v="1">ツモ</button>
+      </div>
+      <div class="kv"><span>自風</span>
+        <div class="seg" id="segSeat" role="group" aria-label="自風">
+          <button data-v="0">東（親）</button><button data-v="1">南</button><button data-v="2">西</button><button data-v="3">北</button>
+        </div>
+      </div>
+      <div class="kv"><span>場風</span>
+        <div class="seg" id="segRound" role="group" aria-label="場風">
+          <button data-v="0">東</button><button data-v="1">南</button><button data-v="2">西</button><button data-v="3">北</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+
+      <div class="line">
+        <span>ドラ <small>（赤・裏も含む）</small></span>
+        <div class="stepper">
+          <button id="doraMinus" aria-label="ドラを減らす">−</button>
+          <output id="dora">0</output>
+          <button id="doraPlus" aria-label="ドラを増やす">＋</button>
+        </div>
+      </div>
+      <div class="line">
+        <span>本場</span>
+        <div class="stepper">
+          <button id="hbMinus" aria-label="本場を減らす">−</button>
+          <output id="hb">0</output>
+          <button id="hbPlus" aria-label="本場を増やす">＋</button>
+        </div>
+      </div>
+
+      <div class="detail" id="detail"></div>
+
+      <details class="settings">
+        <summary>ルール設定</summary>
+        <label class="check"><input type="checkbox" id="kiriage"> 切り上げ満貫（30符4翻・60符3翻を満貫に）</label>
+        <label class="check"><input type="checkbox" id="dyakuman"> ダブル役満・役満の複合あり</label>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank" class="panel" role="tabpanel" aria-labelledby="tab-rank" hidden>
+    <div class="wrap">
+      <p class="hint">持ち点を百点単位で入力（25000点 → 250）。1人空欄なら自動計算。並びは起家順。</p>
+      <div class="players" id="players"></div>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <button class="ghost" id="clear">入力をクリア</button>
+
+      <details class="settings" id="settings">
+        <summary id="rSummary"></summary>
+        <div class="fields">
+          <label>持ち点<input id="start" inputmode="numeric" type="number" step="1000"></label>
+          <label>返し<input id="ret" inputmode="numeric" type="number" step="1000"></label>
+          <label>ウマ<select id="uma"></select></label>
+          <label>端数<select id="rounding"></select></label>
+        </div>
+        <p class="hint">オカ＝(返し−持ち点)×4 をトップに加算。同点は起家に近い方が上位。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "麻雀 点数・順位計算",
+  "short_name": "麻雀計算",
+  "description": "翻・符をタップするだけの点数計算と、ウマ・オカ込みの順位計算",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e5c43",
+  "theme_color": "#0e5c43",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

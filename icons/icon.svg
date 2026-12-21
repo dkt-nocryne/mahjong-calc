@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0e5c43"/>
+  <rect x="146" y="92" width="220" height="318" rx="34" fill="#0a4733"/>
+  <rect x="146" y="80" width="220" height="318" rx="34" fill="#fbf8ef"/>
+  <text x="256" y="300" text-anchor="middle" font-size="190" font-weight="800" fill="#c42d24"
+    font-family="Hiragino Sans, Noto Sans CJK JP, Noto Sans JP, sans-serif">点</text>
+</svg>
